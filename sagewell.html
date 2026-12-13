@@ -1,0 +1,534 @@
+<!doctype html>
+<html lang="en" data-type="software" data-radius="soft" data-ground="sky" data-buttons="pill" data-motion>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sagewell case study</title>
+<meta name="description" content="How Noor Fatima designed Sagewell, a HIPAA-safe platform where pharmacies list medicines, providers set their own prices and patients pay by secure link.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Sagewell case study by Noor Fatima">
+<meta property="og:description" content="Four roles, three prices and one checkout, designed across 79 flow screens.">
+<meta property="og:image" content="https://noor-portfolio-vercel.vercel.app/og.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<meta name="theme-color" content="#ffffff">
+<meta name="site-kind" content="software">
+<meta name="page-type" content="software">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&family=Geist+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/system.css">
+<link rel="stylesheet" href="assets/ui/cards.css">
+<link rel="stylesheet" href="assets/motion/motion.css">
+<link rel="stylesheet" href="assets/backgrounds/backgrounds.css">
+<link rel="stylesheet" href="assets/layout/layout.css">
+<link rel="stylesheet" href="assets/icons/icon.css">
+<style>
+:root {
+  --p-bg: #ffffff; --p-surface: #f4f4f4; --p-ink: #111111; --p-muted: #6b6b6b;
+  --p-accent: #1a4be0; --p-accent-ink: #ffffff; --p-action: #1a4be0; --p-action-ink: #ffffff;
+  --p-inv-bg: #111111; --p-inv-surface: #1e1e1e; --p-inv-ink: #ffffff; --p-inv-muted: #9a9a9a;
+  --p-inv-accent: #ffffff; --p-inv-accent-ink: #111111; --p-inv-action: #ffffff; --p-inv-action-ink: #111111;
+  --font-display: Geist, -apple-system, BlinkMacSystemFont, "Helvetica Neue", Arial, sans-serif;
+  --font-text: Geist, -apple-system, BlinkMacSystemFont, "Helvetica Neue", Arial, sans-serif;
+  --font-mono: "Geist Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  --display-weight: 600;
+  --display-tracking: -0.035em;
+  --display-tracking-xl: -0.042em;
+  --ly-scale: 0.98;
+}
+</style>
+<link rel="stylesheet" href="assets/ui/base.css">
+<link rel="stylesheet" href="assets/diagrams/diagram.css">
+<script>document.documentElement.classList.add('m-enter');setTimeout(()=>document.documentElement.classList.add('m-enter-done'),700)</script>
+<script src="assets/backgrounds/backgrounds.js"></script>
+<script>document.documentElement.classList.add('mo-js');setTimeout(()=>document.documentElement.classList.add('mo-safe'),2500)</script>
+<link rel="modulepreload" href="assets/moments/moments.js">
+<link rel="modulepreload" href="assets/moments/lib.js">
+<link rel="modulepreload" href="assets/moments/letters-assemble/moment.js">
+<style>
+  /* the client's screens: real captures of the Sagewell prototype, shown in their own window */
+  .shot { display: block; width: 100%; height: auto; }
+  .win { background: #fff; border: 1px solid var(--line); border-radius: 14px; overflow: hidden; box-shadow: 0 1px 2px rgb(17 17 17 / .04), 0 24px 48px -28px rgb(17 17 17 / .28); }
+  .win__bar { display: flex; align-items: center; gap: 8px; height: 36px; padding: 0 14px; border-bottom: 1px solid var(--line); font-size: 13px; color: var(--muted); background: #fafafa; }
+  .win__bar i { width: 10px; height: 10px; border-radius: 50%; background: #e2e2e2; }
+  .win__bar b { font-weight: 500; color: var(--ink); margin-left: 6px; }
+  /* hero: the window rises out of the lit frame */
+  .hero__window > .win { position: absolute; z-index: 1; left: 50%; top: var(--s-6); width: min(1040px, calc(100% - 2 * var(--s-6))); transform: translateX(-50%); }
+  @media (max-width: 639px) { .hero__window > .win { top: var(--s-4); width: calc(100% - 2 * var(--s-4)); left: var(--s-4); transform: none; } }
+  /* app-frame: one capture across the wrap, cut by the section's foot under a fade */
+  #product .app { margin-top: var(--s-7); position: relative; overflow: hidden; }
+  #product .app::after { content: ""; position: absolute; inset: auto 0 0 0; height: 96px; background: linear-gradient(transparent, var(--bg)); pointer-events: none; }
+  /* panels holding a capture: cut by the bottom, anchored top-left */
+  .panel > .cap { position: absolute; left: 24px; top: 24px; width: calc(100% + 120px); max-width: none; border-radius: 10px; border: 1px solid var(--line); box-shadow: 0 18px 36px -24px rgb(17 17 17 / .35); background: #fff; }
+  .panel > .cap--crop { width: 860px; height: auto; left: var(--x, 24px); top: var(--y, 24px); }
+  @media (max-width: 639px) { .panel > .cap--crop { width: 620px; left: calc(var(--x, 24px) * .72); top: calc(var(--y, 24px) * .72); } }
+  #decisions .panel, #process .panel { --p-h: 300px; background: var(--g-alt); }
+  #decisions .panel > .cap--crop { width: 1200px; }
+  /* money: the patient's $199 split, as live HTML */
+  .money { display: grid; gap: var(--s-5); padding: var(--s-6); background: var(--bg); border: 1px solid var(--line); border-radius: var(--r-lg); }
+  .money__bar { display: flex; gap: 3px; height: 56px; border-radius: 12px; overflow: hidden; }
+  .money__bar span { display: flex; align-items: center; padding: 0 16px; color: #fff; font: 500 16px/1 var(--font-text); font-variant-numeric: tabular-nums; }
+  .money__rows { display: grid; }
+  .money__rows div { display: grid; grid-template-columns: 14px minmax(0, 1fr) auto; gap: 12px; align-items: baseline; padding: 14px 0; border-top: 1px solid var(--line); }
+  .money__rows i { width: 10px; height: 10px; border-radius: 3px; background: var(--c); align-self: center; }
+  .money__rows b { font-weight: 500; font-variant-numeric: tabular-nums; }
+  .money__rows small { display: block; color: var(--muted); font-size: 14px; }
+  .money__when { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; }
+  .money__when div { padding: 14px; border-radius: 12px; background: var(--g-alt); }
+  .money__when b { display: block; font-weight: 500; }
+  .money__when span { color: var(--muted); font-size: 14px; }
+  @media (max-width: 639px) { .money { padding: var(--s-5); } .money__when { grid-template-columns: repeat(2, minmax(0, 1fr)); } .money__bar span { padding: 0 10px; font-size: 14px; } }
+  /* tabs-tour: one capture per tab, same frame */
+  #roles .frame--split > .stage > .cap { position: absolute; left: 56px; top: 56px; width: 960px; max-width: none; border-radius: 12px; border: 1px solid var(--line); box-shadow: 0 24px 48px -28px rgb(17 17 17 / .35); }
+  @media (max-width: 639px) { #roles .frame--split > .stage > .cap { left: 24px; top: 24px; width: 640px; } }
+  .hero--centred .hero__lead, #states .mo-la__sub { color: var(--ink); }
+  .hero__pills { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; }
+  .states-strip { margin-top: var(--s-7); }
+  .states-strip .panel { --p-h: 196px; background: var(--g-alt); }
+  @media (max-width: 639px) {
+    header.nav .nav__bar .nav__actions { display: none; }
+    #product .app .shot { height: 520px; object-fit: cover; object-position: 0 0; }
+    #process .panel, #decisions .panel { --p-h: 160px; }
+    .states-strip .panel { --p-h: 150px; }
+  }
+  /* the final product: each tab pans and zooms its capture to the part the tab is about */
+  #solution .stage > .cap { left: 0; top: 0; width: 133%; max-width: none; transform-origin: 0 0; transform: translate(var(--tx, 0), var(--ty, 0)); }
+  @media (max-width: 639px) { #solution .stage > .cap { width: 190%; transform: translate(var(--mx, 0), var(--my, 0)); } }
+  .btn--secondary { border: 1px solid var(--line-strong); }
+  .faq-shot { --p-h: 260px; margin-top: var(--s-5); background: var(--g-alt); }
+  @media (max-width: 639px) { #roles .frame--split { margin-top: var(--s-6); } }
+  .facts { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 24px; margin: 0; }
+  .facts > div { padding: 12px 0; border-top: 1px solid var(--line); }
+  .facts dt { font-size: 13px; font-weight: 500; color: var(--muted); }
+  .facts dd { margin: 2px 0 0; font-weight: 500; }
+  .facts--2 dd { font: var(--display-weight) 32px/1.1 var(--font-display); letter-spacing: var(--display-tracking); }
+  .finds { list-style: none; margin: 0; padding: 0; display: grid; gap: 12px; }
+  .finds li { display: grid; gap: 4px; }
+  .finds__src { font-size: 13px; font-weight: 500; color: var(--muted); }
+  .finds li { padding: 18px 0; border-top: 1px solid var(--line); }
+  .research-shot { --p-h: 300px; background: #fff; margin-top: var(--s-4); }
+  .rolecard .panel { --p-h: 260px; background: var(--rg); }
+  .rolecard .panel > .cap--crop { width: 900px; }
+  .finds b { font-weight: 500; font-size: 18px; line-height: 1.35; }
+  .dirs { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px; margin-top: var(--s-7); }
+  .dirs img:first-child { grid-column: span 2; grid-row: span 2; }
+  .dir { margin: 0; display: grid; gap: 10px; }
+  .dir img { width: 100%; aspect-ratio: 1440 / 1024; object-fit: cover; border-radius: 12px; border: 1px solid var(--line); }
+  .dir figcaption { font-weight: 500; }
+  .tag { display: inline-flex; vertical-align: middle; margin-left: 8px; font: 500 13px/1 var(--font-text); padding: 5px 10px; border-radius: 99px; background: var(--g-alt); color: var(--muted); }
+  .tag--on { background: #e6f4ea; color: #1d6b38; }
+  #explorations .panel { --p-h: 300px; background: var(--g-alt); }
+  #explorations .panel > .cap { width: calc(100% + 80px); }
+  .sys { margin-top: var(--s-7); }
+  .sys .panel { --p-h: 480px; background: #fff; }
+  .sys .panel > .cap { width: calc(100% - 48px); }
+  .pw b { font-weight: 500; }
+  #outcome .frame--split > .stage > .cap { position: absolute; left: 56px; top: 56px; width: 960px; max-width: none; border-radius: 12px; border: 1px solid var(--line); box-shadow: 0 24px 48px -28px rgb(17 17 17 / .35); }
+  @media (max-width: 639px) { .dirs { grid-template-columns: repeat(2, minmax(0, 1fr)); } .dirs img:first-child { grid-column: span 2; grid-row: auto; } .rolecard .panel { --p-h: 200px; } .rolecard .panel > .cap--crop { width: 640px; } .sys .panel { --p-h: 260px; } #outcome .frame--split > .stage > .cap { left: 24px; top: 24px; width: 640px; } }
+  .flow { list-style: none; margin: var(--s-7) 0 0; padding: 48px 40px; display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 24px; background: var(--g-alt); border-radius: var(--r-lg); position: relative; }
+  .flow li { position: relative; display: grid; gap: 8px; align-content: start; }
+  main > #flow, main > #explorations { height: auto; min-height: 0; }
+  .flow li:not(:last-child)::after { content: ""; position: absolute; top: 28px; left: 64px; right: -16px; height: 2px; background: repeating-linear-gradient(90deg, var(--p-accent) 0 8px, transparent 8px 14px); }
+  .flow__ic { width: 56px; height: 56px; display: grid; place-items: center; border-radius: 16px; background: #fff; border: 1px solid var(--line); box-shadow: 0 8px 20px -12px rgb(17 17 17 / .3); margin-bottom: 8px; }
+  .flow b { font-weight: 500; font-size: 20px; }
+  .flow span:not(.flow__ic) { color: var(--ink); }
+  .dirs img { width: 100%; aspect-ratio: 1440 / 1024; object-fit: cover; border-radius: 12px; border: 1px solid var(--line); display: block; }
+  .ab { margin-top: var(--s-6); }
+  .ab__img { height: 340px; overflow: hidden; border-radius: 14px; border: 1px solid var(--line); background: var(--g-alt); }
+  .ab__img img { width: 118%; display: block; }
+  .ab__img--on { border: 2px solid var(--p-accent); }
+  #outcome .app { margin-top: var(--s-7); position: relative; overflow: hidden; max-height: 560px; }
+  #outcome .app::after { content: ""; position: absolute; inset: auto 0 0 0; height: 96px; background: linear-gradient(transparent, var(--bg)); pointer-events: none; }
+  @media (max-width: 639px) { .flow { grid-template-columns: minmax(0, 1fr); padding: 28px 24px; } .flow li { grid-template-columns: 56px minmax(0, 1fr); column-gap: 16px; } .flow li > :not(.flow__ic) { grid-column: 2; } .flow__ic { grid-row: 1 / span 2; margin: 0; } .flow li:not(:last-child)::after { display: none; } .ab__img { height: 220px; } }
+</style>
+<style>
+  /* the homepage's top bar, so the case study reads as part of the same site */
+  .pnav{position:fixed;inset:0 0 auto;z-index:300;pointer-events:none;color:#111;transition:color .25s;padding-top:env(safe-area-inset-top,0px);font-family:var(--font-mono)}
+  .pnav.on-dark{color:#F2F2F2}
+  .pnav__in{display:flex;justify-content:space-between;align-items:center;height:70px;gap:16px;padding-inline:max(clamp(16px,2.4vw,40px),env(safe-area-inset-left,0px)) max(clamp(16px,2.4vw,40px),env(safe-area-inset-right,0px))}
+  .pnav a{pointer-events:auto;font-family:var(--font-mono);font-size:clamp(14px,.25vw + 13px,16px);color:inherit;text-decoration:none}
+  .pnav ul{display:flex;gap:20px;list-style:none;margin:0;padding:0}
+  .pnav li a{display:inline-flex;align-items:center;gap:6px}
+  .pnav li a i{font-style:normal;display:inline-block;transition:transform .45s var(--ease,cubic-bezier(.2,.8,.2,1))}
+  .pnav li a:hover i{transform:rotate(135deg)}
+  .pnav .pmenu{display:none;pointer-events:auto;background:none;border:0;padding:0;color:inherit;font:inherit;font-family:var(--font-mono);font-size:clamp(14px,.25vw + 13px,16px);cursor:pointer;align-items:center;gap:6px;position:relative;z-index:2}
+  .pnav .pmenu i{font-style:normal;display:inline-block;transition:transform .45s var(--ease,cubic-bezier(.2,.8,.2,1))}
+  .pnav.open .pmenu i{transform:rotate(45deg)}
+  .pnav .pname{position:relative;z-index:2}
+  @media (max-width:900px){
+    .pnav .pmenu{display:inline-flex}
+    .pnav ul{position:fixed;left:0;right:0;top:0;z-index:1;flex-direction:column;align-items:flex-start;gap:0;padding:72px 16px 14px;background:rgba(12,12,12,.97);-webkit-backdrop-filter:blur(18px);backdrop-filter:blur(18px);opacity:0;visibility:hidden;transform:translateY(-8px);transition:opacity .25s ease,transform .25s ease,visibility 0s .25s}
+    .pnav.open{pointer-events:auto;color:#F2F2F2}
+    .pnav.open ul{opacity:1;visibility:visible;transform:none;transition:opacity .25s ease,transform .25s ease}
+    .pnav ul li{width:100%}
+    .pnav ul li a{color:#F2F2F2;padding:12px 0;width:100%}
+  }
+</style>
+</head>
+<body>
+<nav class="pnav" aria-label="Main">
+  <div class="pnav__in">
+    <a class="pname" href="index.html">Noor Fatima</a>
+    <button class="pmenu" type="button" aria-expanded="false" aria-controls="pnavlinks"><i>+</i><span>Menu</span></button>
+    <ul id="pnavlinks">
+      <li><a href="index.html#about"><i>+</i>About</a></li>
+      <li><a href="index.html#work"><i>+</i>Work</a></li>
+      <li><a href="index.html#process"><i>+</i>Process</a></li>
+      <li><a href="index.html#contact"><i>+</i>Contact</a></li>
+    </ul>
+  </div>
+</nav>
+<!-- type: software (a product designer's case study of a software product)
+     deal: hero centred, nav centre (nav-cards dealt again without photographs), close type, footer statement,
+     rhythm surface-pairs, buttons pill, mark ring, ground sky; palette white-link-blue
+     story: overview, users, research, process, flows, explorations, money, decisions, solution, system, states, outcome, learnings
+     moments: letters-assemble in #states -->
+
+<main id="top">
+  <!-- 1 HERO -->
+  <section class="hero hero--centred" data-enter aria-labelledby="hero-h">
+    <div class="wrap"><div class="hero-text">
+      <div class="hero__c">
+        <div class="hero__pills"><span class="pill"><span>Case study</span></span><span class="pill"><span class="muted">Healthcare SaaS</span></span><span class="pill"><span class="muted">3 weeks</span></span></div>
+        <h1 id="hero-h">Designing a prescribing platform</h1>
+        <p class="hero__lead">Pharmacies list medicines, providers set their own prices and patients pay by secure link. I designed all four roles in 79 flow screens and handed them to development in 3 weeks.</p>
+      </div>
+      <div class="hero__window" role="img" aria-label="Sagewell's provider review: a doctor's licences checked one by one, with a pricing tier picked before approval">
+        <div class="ui win" aria-hidden="true">
+          <div class="win__bar"><i></i><i></i><i></i><b>Sagewell</b> · Providers · Needs review</div>
+          <img class="shot" src="assets/photos/sw-prov-02-review-pending.webp" alt="" width="1600" height="1138" fetchpriority="high" data-source="client" data-subject="Sagewell provider review screen">
+        </div>
+      </div>
+    </div></div>
+  </section>
+
+  <!-- 2 OVERVIEW + PROBLEM -->
+  <section class="section" id="overview" aria-labelledby="overview-h">
+    <div class="wrap">
+      <div class="grid">
+        <div class="span-5 stack-6">
+          <h2 id="overview-h">Sagewell project overview. <span class="muted">One checkout for four roles.</span></h2>
+          <dl class="facts">
+            <div><dt>Role</dt><dd>Product designer</dd></div>
+            <div><dt>Timeline</dt><dd>3 weeks</dd></div>
+            <div><dt>Team</dt><dd>PM, design lead, developers</dd></div>
+            <div><dt>Tools</dt><dd>Figma, Claude, Perplexity</dd></div>
+            <div><dt>Platform</dt><dd>Web app, 4 roles</dd></div>
+            <div><dt>Status</dt><dd>Handed off to development</dd></div>
+          </dl>
+          <p><b>The problem.</b> Small clinics and compounding pharmacies ran on manual work. Providers had no simple way to prescribe and sell to their patients, and every payment had to be split by hand between pharmacy, platform and provider.</p>
+        </div>
+        <div class="frame frame--split span-6 start-7">
+          <div class="dg" data-diagram><script type="application/json">{"layout": "bowtie", "alt": "Pharmacies list, providers prescribe and patients pay; Sagewell splits each payment to the pharmacy, the platform and the provider.", "sources": [{"label": "Pharmacy", "icon": "ui:package", "sub": "Lists medicines"}, {"label": "Provider", "icon": "ui:user", "sub": "Sets the price"}, {"label": "Patient", "icon": "ui:credit-card", "sub": "Pays $199"}], "core": {"label": "Sagewell", "icon": "ui:sagewell", "tone": "accent"}, "targets": [{"label": "Pharmacy", "icon": "ui:package", "sub": "$90"}, {"label": "Platform", "icon": "ui:layers", "sub": "$35"}, {"label": "Provider", "icon": "ui:user", "sub": "$74"}]}</script></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 3 USERS AND GOALS -->
+  <section class="section g2" id="users" aria-labelledby="users-h">
+    <div class="wrap">
+      <div class="group">
+        <div class="section-head">
+          <h2 id="users-h">The four roles in Sagewell. <span class="muted">Each one sees only its own slice.</span></h2>
+        </div>
+        <div class="grid">
+          <article class="card card--row rolecard span-7" style="--rg:#eef1f6">
+            <h3>Super Admin</h3>
+            <p>Verifies providers, approves products and sets the provider price. Sees everything: it is the only role with all three prices.</p>
+            <div class="panel"><img class="cap cap--crop" style="--x:-170px;--y:-40px" src="assets/photos/sw-prov-14-access.webp" alt="Super Admin manages a provider's tier, status and catalog access" loading="lazy" data-source="client" data-subject="Sagewell provider access management"></div>
+          </article>
+          <article class="card card--row rolecard span-5" style="--rg:#e8f1ec">
+            <h3>Pharmacy</h3>
+            <p>Lists products with sizes, prices and a certificate, then ships. Never sees provider or patient prices.</p>
+            <div class="panel"><img class="cap cap--crop" style="--x:-160px;--y:-80px" src="assets/photos/sw-ppm-08-add-errors.webp" alt="The pharmacy's add product form in Sagewell" loading="lazy" data-source="client" data-subject="Sagewell Pharmacy screen"></div>
+          </article>
+        </div>
+      </div>
+      <div class="grid">
+          <article class="card card--row rolecard span-5" style="--rg:#f3efe6">
+            <h3>Provider</h3>
+            <p>Sets patient prices, writes directions and sends plans. Never sees wholesale prices or the pharmacy.</p>
+            <div class="panel"><img class="cap cap--crop" style="--x:-150px;--y:-30px" src="assets/photos/sw-prov-new-plan.webp" alt="Provider creates a new treatment plan in Sagewell" loading="lazy" data-source="client" data-subject="Sagewell Provider screen"></div>
+          </article>
+          <article class="card card--row rolecard span-7" style="--rg:#e9eefb">
+            <h3>Patient</h3>
+            <p>Opens a secure link, reviews the plan and pays by card. Never sees which pharmacy fills the order.</p>
+            <div class="panel"><img class="cap cap--crop" style="--x:-30px;--y:-40px" src="assets/photos/sw-t1-pat-plan.webp" alt="Patient's main screen in Sagewell" loading="lazy" data-source="client" data-subject="Sagewell Patient screen"></div>
+          </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- 4 RESEARCH -->
+  <section class="section ground-surface" id="research" aria-labelledby="research-h">
+    <div class="wrap">
+      <div class="grid">
+        <div class="span-5 stack-6">
+          <h2 id="research-h">Research behind the product. <span class="muted">Four findings that changed the screens.</span></h2>
+          <p class="t-lead">I audited the 27-page scope against published products and studies: e-prescribing, supplement dispensaries, marketplaces and Stripe Connect.</p>
+          <a class="link" href="#decisions">See the decisions they led to</a>
+          <div class="panel research-shot"><img class="cap cap--crop" style="--x:-200px;--y:-330px" src="assets/photos/sw-psig-01-default.webp" alt="The directions builder the first finding led to" loading="lazy" data-source="client" data-subject="Sagewell directions builder"></div>
+        </div>
+        <div class="span-6 start-7">
+          <ul class="finds" role="list">
+            <li><span class="finds__src">JAMIA, 2022</span><b>Pharmacies edited 83.8% of e-prescription directions.</b><span>One direction was written 832 ways, so Sagewell builds directions from parts.</span></li>
+            <li><span class="finds__src">Fullscript docs</span><b>No product lets a doctor price each item over wholesale.</b><span>So the price field gets a floor at the doctor's cost and a margin warning.</span></li>
+            <li><span class="finds__src">Baymard, 2025</span><b>19% of US adults left a checkout over card trust.</b><span>So checkout names the provider exactly as the card statement will.</span></li>
+            <li><span class="finds__src">Stripe docs</span><b>Stripe shows each account only pending and available balances.</b><span>So every role gets its own gross-to-net breakdown.</span></li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 5 PROCESS -->
+  <section class="section" id="process" aria-labelledby="process-h">
+    <div class="wrap">
+      <div class="section-head">
+        <h2 id="process-h">From a 27-page scope in 3 steps. <span class="muted">Each one narrowed the problem before adding screens.</span></h2>
+      </div>
+      <div class="grid">
+        <article class="card card--row card--open span-4">
+          <span class="step-num">1</span>
+          <h3>Map each role’s view of the product</h3>
+          <p>I wrote down every role's job and what it must never see. Patients never learn which pharmacy fills an order.</p>
+          <div class="panel"><img class="cap cap--crop" style="--x:-150px;--y:-150px" src="assets/photos/sw-prov-08-profile.webp" alt="A provider's profile with orders, patients and margin" loading="lazy" data-source="client" data-subject="Sagewell provider profile"></div>
+        </article>
+        <article class="card card--row card--open span-4">
+          <span class="step-num">2</span>
+          <h3>Test two product list layouts</h3>
+          <p>A dense table against a visual, summary-first catalog, on the same data. The visual one won for pharmacies.</p>
+          <div class="panel"><img class="cap cap--crop" style="--x:-150px;--y:-70px" src="assets/photos/layout-b.webp" alt="The visual catalog layout with product photos" loading="lazy" data-source="client" data-subject="Sagewell catalog layout B"></div>
+        </article>
+        <article class="card card--row card--open span-4">
+          <span class="step-num">3</span>
+          <h3>Prototype every product state</h3>
+          <p>Empty, declined, half-filled and missing-licence screens, each as a working board, so nothing drifts.</p>
+          <div class="panel"><img class="cap cap--crop" style="--x:-150px;--y:-70px" src="assets/photos/sw-ppm-08-add-errors.webp" alt="Adding a product with missing fields marked" loading="lazy" data-source="client" data-subject="Sagewell add product errors"></div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- 6 USER FLOW -->
+  <section class="section" id="flow" aria-labelledby="flow-h">
+    <div class="wrap">
+      <div class="grid">
+        <h2 id="flow-h" class="span-5">One order’s flow across four roles</h2>
+        <p class="span-6 start-7">A product goes live only after review, a plan goes out only with complete directions, and money moves only after the patient pays. Declined products come back with a reason; refunds become patient credit.</p>
+      </div>
+      <ol class="ui flow" role="list" aria-label="One order from listing to payout"><li><span class="flow__ic"><img src="assets/icons/ui-package.svg" alt="" width="22" height="22"></span><b>Listed</b><span>Pharmacy adds sizes and a certificate</span></li><li><span class="flow__ic"><img src="assets/icons/ui-check.svg" alt="" width="22" height="22"></span><b>Approved</b><span>Admin reviews, or declines with a reason</span></li><li><span class="flow__ic"><img src="assets/icons/ui-user.svg" alt="" width="22" height="22"></span><b>Prescribed</b><span>Provider sets price and directions</span></li><li><span class="flow__ic"><img src="assets/icons/ui-credit-card.svg" alt="" width="22" height="22"></span><b>Paid</b><span>Patient pays by secure link</span></li><li><span class="flow__ic"><img src="assets/icons/ui-banknote.svg" alt="" width="22" height="22"></span><b>Paid out</b><span>Everyone is paid after 14 days</span></li></ol>
+    </div>
+  </section>
+
+  <!-- 7 EXPLORATIONS -->
+  <section class="section g2" id="explorations" aria-labelledby="explorations-h">
+    <div class="wrap">
+      <div class="group">
+        <div class="section-head">
+          <h2 id="explorations-h">Five visual directions explored. <span class="muted">Each one a search for the clearest way to present the data.</span></h2>
+        </div>
+        <div class="dirs"><img src="assets/photos/dir-1.webp" alt="Calm direction: soft sage dashboard" loading="lazy" data-source="client" data-subject="Sagewell direction 1"><img src="assets/photos/dir-2.webp" alt="Bento direction: tiles of summaries" loading="lazy" data-source="client" data-subject="Sagewell direction 2"><img src="assets/photos/dir-3.webp" alt="Dark direction: forest night dashboard" loading="lazy" data-source="client" data-subject="Sagewell direction 3"><img src="assets/photos/dir-4.webp" alt="Editorial direction on a linen ground" loading="lazy" data-source="client" data-subject="Sagewell direction 4"><img src="assets/photos/dir-5.webp" alt="High-contrast direction for patients" loading="lazy" data-source="client" data-subject="Sagewell direction 5"></div>
+      </div>
+      <div class="group">
+        <p class="t-lead"><b>Two product list layouts, tested on the same data.</b></p>
+        <div class="grid ab">
+          <div class="span-6 stack-3"><p><b>A, structured table.</b> Explored. Dense and easy to scan, so it stayed for admin queues and orders.</p><div class="ab__img"><img src="assets/photos/layout-a.webp" alt="Catalog layout A: a filter rail and a compact table" loading="lazy" data-source="client" data-subject="Sagewell catalog layout A"></div></div>
+          <div class="span-6 stack-3"><p><b>B, visual and summary-first.</b> Chosen. Photos and status tabs with counts suit a pharmacy's small catalog.</p><div class="ab__img ab__img--on"><img src="assets/photos/layout-b.webp" alt="Catalog layout B: product cards with photos and status tabs" loading="lazy" data-source="client" data-subject="Sagewell catalog layout B"></div></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 8 MONEY -->
+  <section class="section ground-surface" id="money" aria-labelledby="money-h">
+    <div class="wrap">
+      <div class="grid">
+        <div class="span-5 stack-6">
+          <h2 id="money-h">Three prices on one order. <span class="muted">Each role sees only its own.</span></h2>
+          <p class="t-lead">The pharmacy sets wholesale, Sagewell sets the provider's price and each provider sets the patient's. Admin is the only role that sees all three side by side.</p>
+          <div class="stack-3">
+            <p>Pharmacy: $90 plus $10 shipping</p>
+            <p>Provider price: $120, set by Sagewell</p>
+            <p>Patient price: $199, set by the provider</p>
+          </div>
+        </div>
+        <div class="span-6 start-7">
+          <div class="ui money" role="img" aria-label="Where a patient's $199 goes: $90 to the pharmacy, $35 to Sagewell, $74 to the provider; paid, then pending 14 days, then available, then paid out twice a month">
+            <div class="money__bar" aria-hidden="true">
+              <span style="flex: 90; background: #0e5c4a">$90</span>
+              <span style="flex: 35; background: #1a4be0">$35</span>
+              <span style="flex: 74; background: #111111">$74</span>
+            </div>
+            <div class="money__rows" aria-hidden="true">
+              <div style="--c: #0e5c4a"><i></i><span>Pharmacy<small>Wholesale and shipping, less a 10% fee</small></span><b>$90</b></div>
+              <div style="--c: #1a4be0"><i></i><span>Sagewell<small>$30 spread and a $5 order fee</small></span><b>$35</b></div>
+              <div style="--c: #111111"><i></i><span>Provider<small>Their margin, less card fees</small></span><b>$74</b></div>
+            </div>
+            <div class="money__when" aria-hidden="true">
+              <div><b>Paid</b><span>By secure link</span></div>
+              <div><b>Pending</b><span>14 days</span></div>
+              <div><b>Available</b><span>In each balance</span></div>
+              <div><b>Paid out</b><span>15th and month end</span></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 9 DECISIONS -->
+  <section class="section g2" id="decisions" aria-labelledby="decisions-h">
+    <div class="wrap">
+      <div class="group">
+        <div class="section-head">
+          <h2 id="decisions-h">Four design decisions in Sagewell. <span class="muted">Each with its problem, answer and reason.</span></h2>
+        </div>
+        <div class="grid">
+          <article class="card card--row card--open span-6">
+            <h3>Build directions from dose and timing pills</h3>
+            <p class="pw"><b>Problem:</b> free-text directions get rewritten by pharmacies. <b>Answer:</b> pick dose, route and timing as pills, with a live label preview. <b>Why:</b> the 83.8% edit rate.</p>
+            <div class="panel"><img class="cap cap--crop" style="--x:-220px;--y:-330px" src="assets/photos/sw-psig-01-default.webp" alt="Directions built from pills: take, 1 capsule, by mouth, three times daily, for 10 days" loading="lazy" data-source="client" data-subject="Sagewell directions builder"></div>
+          </article>
+          <article class="card card--row card--open span-6">
+            <h3>Keep price edits live until approved</h3>
+            <p class="pw"><b>Problem:</b> re-review takes a product offline. <b>Answer:</b> a change becomes a request; the old price keeps selling. <b>Why:</b> a review should never stop a pharmacy's sales.</p>
+            <div class="panel"><img class="cap cap--crop" style="--x:-260px;--y:-230px" src="assets/photos/sw-prod-01-change-request.webp" alt="Admin compares the live price with the requested one" loading="lazy" data-source="client" data-subject="Sagewell change request review"></div>
+          </article>
+        </div>
+      </div>
+      <div class="grid">
+        <article class="card card--row card--open span-6">
+          <h3>Turn off a product size, never delete it</h3>
+          <p class="pw"><b>Problem:</b> deleting breaks order history. <b>Answer:</b> sizes and products switch off after a confirm step. <b>Why:</b> plans already sent still get filled.</p>
+          <div class="panel"><img class="cap cap--crop" style="--x:-300px;--y:-200px" src="assets/photos/sw-ppm-02-size-off.webp" alt="A confirm dialog before turning off the 60-capsule size" loading="lazy" data-source="client" data-subject="Sagewell turn off size dialog"></div>
+        </article>
+        <article class="card card--row card--open span-6">
+          <h3>Approve 2 of 3 states when a licence lapses</h3>
+          <p class="pw"><b>Problem:</b> one expired licence blocked a whole doctor. <b>Answer:</b> approve the valid states and ask for the renewal. <b>Why:</b> licences are per state.</p>
+          <div class="panel"><img class="cap cap--crop" style="--x:-300px;--y:-200px" src="assets/photos/sw-prov-04-approve-confirm.webp" alt="Approving a provider for two of three states" loading="lazy" data-source="client" data-subject="Sagewell approve provider dialog"></div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- 10 SOLUTION -->
+  <section class="section" id="solution" aria-labelledby="solution-h">
+    <div class="wrap">
+      <div class="grid">
+        <div class="span-5 stack-6">
+          <div class="section-head">
+            <h2 id="solution-h">The final product, role by role. <span class="muted">Pick a job to see its screen.</span></h2>
+          </div>
+          <div class="tabs" role="tablist" aria-label="Jobs in Sagewell">
+            <button class="tab" type="button" role="tab" id="t-1" aria-selected="true" aria-controls="tab-1 screen-1">List a product</button>
+            <button class="tab" type="button" role="tab" id="t-2" aria-selected="false" aria-controls="tab-2 screen-2" tabindex="-1">Track a provider</button>
+            <button class="tab" type="button" role="tab" id="t-3" aria-selected="false" aria-controls="tab-3 screen-3" tabindex="-1">Write directions</button>
+            <button class="tab" type="button" role="tab" id="t-4" aria-selected="false" aria-controls="tab-4 screen-4" tabindex="-1">Check a resubmission</button>
+          </div>
+          <div role="tabpanel" id="tab-1" aria-labelledby="t-1"><p>The pharmacy sees every product's sizes, lowest wholesale price and review status in one list, with the open product beside it.</p></div>
+          <div role="tabpanel" id="tab-2" aria-labelledby="t-2" hidden><p>Admin sees orders by month, margin against the platform average and where the provider's balance sits before any payout.</p></div>
+          <div role="tabpanel" id="tab-3" aria-labelledby="t-3" hidden><p>The pharmacy edits a directions template from parts; the preview reads exactly as the label will.</p></div>
+          <div role="tabpanel" id="tab-4" aria-labelledby="t-4" hidden><p>Admin sees what changed since the decline: sizes with per-unit price and a fresh certificate.</p></div>
+        </div>
+        <div class="frame frame--split span-6 start-7">
+          <div class="stage stage--fade-br">
+            <img class="cap" style="--tx:-21.3%;--ty:-11.4%;--mx:-47.5%;--my:-11.4%" id="screen-1" src="assets/photos/sw-ppm-01-list.webp" alt="The pharmacy catalog with Amoxicillin's sizes open" loading="lazy" data-source="client" data-subject="Sagewell pharmacy catalog">
+            <img class="cap" style="--tx:-24.8%;--ty:-17.6%;--mx:-46.3%;--my:-29%" id="screen-2" src="assets/photos/sw-prov-13-financials.webp" alt="A provider's financials: balance split and earnings by month" loading="lazy" data-source="client" data-subject="Sagewell provider financials" hidden>
+            <img class="cap" style="--tx:-20.6%;--ty:-13.2%;--mx:-47.5%;--my:-8.8%" id="screen-3" src="assets/photos/sw-sig-pharm-03-edit.webp" alt="Editing a directions template" loading="lazy" data-source="client" data-subject="Sagewell pharmacy directions" hidden>
+            <img class="cap" style="--tx:-19.4%;--ty:-8.8%;--mx:-18.8%;--my:-8.8%" id="screen-4" src="assets/photos/sw-prod-04-resubmitted.webp" alt="A resubmitted product with its sizes and certificate" loading="lazy" data-source="client" data-subject="Sagewell resubmitted product" hidden>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 11 DESIGN SYSTEM -->
+  <section class="section ground-surface" id="system" aria-labelledby="system-h">
+    <div class="wrap">
+      <div class="grid">
+        <h2 id="system-h" class="span-5">One design system across the product</h2>
+        <p class="span-6 start-7">Colour, type, spacing, status pills, tables and stat tiles, built once and reused by admin, pharmacy, provider and patient screens.</p>
+      </div>
+      <div class="grid sys">
+        <div class="panel span-6"><img class="cap" src="assets/photos/system-foundations.webp" alt="Foundations: colour scales, type scale and spacing" loading="lazy" data-source="client" data-subject="Sagewell foundations"></div>
+        <div class="panel span-6"><img class="cap" src="assets/photos/system-components.webp" alt="Components: buttons, inputs, pills, tabs and tiles" loading="lazy" data-source="client" data-subject="Sagewell components"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 12 STATES (moment) -->
+  <section class="section" id="states" data-moment="letters-assemble" aria-labelledby="states-h">
+    <div class="wrap">
+      <h2 id="states-h" class="mo-la__type">Every product state, designed</h2>
+      <p class="mo-la__sub">Empty catalogs, expired licences, declined products and half-filled forms each got a working screen of their own.</p>
+      <div class="grid states-strip">
+        <div class="panel span-4"><img class="cap" src="assets/photos/sw-ppm-13-empty.webp" alt="A pharmacy's empty catalog asking for its first product" loading="lazy" data-source="client" data-subject="Sagewell empty catalog"></div>
+        <div class="panel span-4"><img class="cap" src="assets/photos/sw-ppm-10-declined.webp" alt="A declined product with Sagewell's reason and a fix button" loading="lazy" data-source="client" data-subject="Sagewell declined product"></div>
+        <div class="panel span-4"><img class="cap" src="assets/photos/sw-prov-11-orders-empty.webp" alt="A new provider's orders tab with no orders yet" loading="lazy" data-source="client" data-subject="Sagewell provider with no orders"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 13 OUTCOME -->
+  <section class="section" id="outcome" aria-labelledby="outcome-h">
+    <div class="wrap">
+      <div class="grid">
+        <h2 id="outcome-h" class="span-5">Handed off to development in 3 weeks</h2>
+        <div class="span-6 start-7 stack-3">
+          <p>The PM, the design lead and the developers got one working prototype they could click through, screen by screen: 79 flow screens across four roles, 21 states for the pharmacy's product flow alone, and one shared design system.</p>
+        </div>
+      </div>
+      <div class="ui app win" role="img" aria-label="A provider's profile in Sagewell: orders by month, most prescribed products and account health">
+        <div class="win__bar" aria-hidden="true"><i></i><i></i><i></i><b>Sagewell</b> · Providers · Dr. Daniel Hart</div>
+        <img class="shot" src="assets/photos/sw-prov-08-profile.webp" alt="" width="1600" height="1138" loading="lazy" data-source="client" data-subject="Sagewell provider profile">
+      </div>
+    </div>
+  </section>
+
+  <!-- 14 LEARNINGS -->
+  <section class="section" id="learnings" aria-labelledby="learnings-h">
+    <div class="wrap">
+      <div class="grid">
+        <div class="span-5 stack-4">
+          <h2 id="learnings-h">What I learned on Sagewell, and what’s next</h2>
+          <p>Three things I'd do again, and the work waiting in the next phase.</p>
+          <div class="panel faq-shot"><img class="cap" src="assets/photos/sw-ppm-12-search-empty.webp" alt="A catalog search with no match and a clear-filters button" loading="lazy" data-source="client" data-subject="Sagewell search with no results"></div>
+        </div>
+        <div class="faq span-6 start-7">
+          <div class="faq__item"><h3>Map product permissions before drawing screens</h3><p>Writing down what each role must never see settled most layout questions before the first frame.</p></div>
+          <div class="faq__item"><h3>Test product layouts on the same data</h3><p>With identical content, the A and B catalogs compared only the pattern, which made the choice easy to defend.</p></div>
+          <div class="faq__item"><h3>Design every product state as its own screen</h3><p>Every empty, error and confirm state as its own board meant developers never had to guess.</p></div>
+          <div class="faq__item"><h3>Next: orders, wallets and the patient side</h3><p>Pharmacy orders, provider and pharmacy wallets, PHI-free notifications, and the patient's checkout and refills through the same edge-case pass.</p></div>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+
+<script>
+(function(){
+  var nav=document.querySelector('.pnav'),btn=nav.querySelector('.pmenu'),lab=btn.querySelector('span');
+  function set(o){nav.classList.toggle('open',o);btn.setAttribute('aria-expanded',o?'true':'false');lab.textContent=o?'Close':'Menu';document.documentElement.style.overflow=o?'hidden':''}
+  btn.addEventListener('click',function(){set(!nav.classList.contains('open'))});
+  nav.querySelectorAll('ul a').forEach(function(a){a.addEventListener('click',function(){set(false)})});
+  addEventListener('keydown',function(e){if(e.key==='Escape')set(false)});
+  addEventListener('resize',function(){if(innerWidth>900)set(false)});
+  /* text colour follows the background under the bar */
+  function lum(c){var m=c.match(/[\d.]+/g);if(!m)return null;if(/^oklch/.test(c)){var al=c.indexOf('/')>-1?+m[m.length-1]:1;if(al<.5)return null;return /%/.test(c.split(' ')[0])?+m[0]/100:+m[0]}var a=m.length>3?+m[3]:1;if(a<.5)return null;return (.2126*m[0]+.7152*m[1]+.0722*m[2])/255}
+  function upd(){var els=document.elementsFromPoint(Math.round(innerWidth/2),36),l=1;
+    for(var i=0;i<els.length;i++){var e=els[i];if(nav.contains(e))continue;var v=lum(getComputedStyle(e).backgroundColor);if(v!==null){l=v;break}}
+    nav.classList.toggle('on-dark',l<.45)}
+  var t=false;addEventListener('scroll',function(){if(!t){t=true;requestAnimationFrame(function(){upd();t=false})}},{passive:true});
+  addEventListener('resize',upd);upd();
+})();
+</script>
+<script type="module" src="assets/system.js"></script>
+<script type="module" src="assets/motion/motion.js"></script>
+<script type="module" src="assets/layout/layout.js"></script>
+<script type="module" src="assets/diagrams/mount.js"></script>
+</body>
+</html>
