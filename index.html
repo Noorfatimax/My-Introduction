@@ -635,6 +635,20 @@ body.xh-on,body.xh-on *{cursor:none!important}
   .cs1-body{padding-bottom:84px}
   .cs1-art{height:50%;object-position:47% 40%}
 }
+
+/* CV preview */
+.cv{position:fixed;inset:0;z-index:300;display:none;align-items:center;justify-content:center;padding:clamp(10px,3vw,40px);background:rgba(10,10,10,.55);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px)}
+.cv.open{display:flex}
+.cv__panel{display:flex;flex-direction:column;width:min(900px,100%);max-height:100%;height:100%;background:#fff;color:#0a0a0a;border-radius:20px;overflow:hidden;box-shadow:0 30px 80px rgba(0,0,0,.35)}
+.cv__bar{display:flex;align-items:center;gap:8px;padding:10px 10px 10px 20px;border-bottom:1px solid rgba(0,0,0,.08);flex:0 0 auto}
+.cv__title{flex:1;font:500 13px/1 'Geist Mono',ui-monospace,monospace;letter-spacing:.02em;text-transform:uppercase}
+.cv__btn{width:44px;height:44px;display:grid;place-items:center;border-radius:50%;border:0;background:transparent;color:inherit;cursor:pointer;text-decoration:none}
+.cv__btn:hover,.cv__btn:focus-visible{background:rgba(0,0,0,.07)}
+.cv__btn svg{width:20px;height:20px}
+.cv__body{flex:1;overflow:auto;background:#ececec;padding:clamp(8px,2vw,24px);-webkit-overflow-scrolling:touch}
+.cv__body canvas{display:block;margin:0 auto 12px;max-width:100%;height:auto;background:#fff;box-shadow:0 2px 12px rgba(0,0,0,.12)}
+.cv__msg{text-align:center;padding:40px 16px;font:14px/1.5 'Geist',system-ui,sans-serif;color:#555}
+.cv__msg a{color:#0a0a0a}
 </style>
 </head>
 <body>
@@ -670,7 +684,7 @@ body.xh-on,body.xh-on *{cursor:none!important}
           <div>
             <p class="mono bio scr">I take AI products from problem statement to shipped. I frame the problem, prototype with real models in Claude, test with real people, and build with engineers, keeping a person in the loop.</p>
             <div class="icons" aria-label="Social links">
-              <a href="https://www.linkedin.com/in/noorfatimamin-uiux-product-designer/" target="_blank" rel="noopener" aria-label="LinkedIn"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.45 20.45h-3.56v-5.57c0-1.33-.03-3.04-1.85-3.04-1.86 0-2.14 1.45-2.14 2.94v5.67H9.35V9h3.41v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28zM5.34 7.43a2.06 2.06 0 1 1 0-4.12 2.06 2.06 0 0 1 0 4.12zM7.12 20.45H3.56V9h3.56v11.45z"/></svg></a><a href="https://github.com/Noorfatimax" target="_blank" rel="noopener" aria-label="GitHub"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 .3a12 12 0 0 0-3.8 23.38c.6.12.83-.26.83-.57L9 21.07c-3.34.72-4.04-1.61-4.04-1.61-.55-1.39-1.34-1.76-1.34-1.76-1.08-.74.09-.73.09-.73 1.2.09 1.83 1.24 1.83 1.24 1.07 1.83 2.8 1.3 3.49 1 .1-.78.42-1.31.76-1.61-2.67-.3-5.47-1.33-5.47-5.93 0-1.31.47-2.38 1.24-3.22-.14-.3-.54-1.52.1-3.18 0 0 1-.32 3.3 1.23a11.5 11.5 0 0 1 6 0c2.28-1.55 3.29-1.23 3.29-1.23.64 1.66.24 2.88.12 3.18a4.65 4.65 0 0 1 1.23 3.22c0 4.61-2.8 5.63-5.48 5.92.42.36.81 1.1.81 2.22l-.01 3.29c0 .31.2.69.82.57A12 12 0 0 0 12 .3"/></svg></a><a href="#contact" aria-label="Resume"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 2h8l6 6v12a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2zm7 1.5V9h5.5L13 3.5zM8 13h8v1.5H8V13zm0 3.5h8V18H8v-1.5z"/></svg></a>
+              <a href="https://www.linkedin.com/in/noorfatimamin-uiux-product-designer/" target="_blank" rel="noopener" aria-label="LinkedIn"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.45 20.45h-3.56v-5.57c0-1.33-.03-3.04-1.85-3.04-1.86 0-2.14 1.45-2.14 2.94v5.67H9.35V9h3.41v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28zM5.34 7.43a2.06 2.06 0 1 1 0-4.12 2.06 2.06 0 0 1 0 4.12zM7.12 20.45H3.56V9h3.56v11.45z"/></svg></a><a href="https://github.com/Noorfatimax" target="_blank" rel="noopener" aria-label="GitHub"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 .3a12 12 0 0 0-3.8 23.38c.6.12.83-.26.83-.57L9 21.07c-3.34.72-4.04-1.61-4.04-1.61-.55-1.39-1.34-1.76-1.34-1.76-1.08-.74.09-.73.09-.73 1.2.09 1.83 1.24 1.83 1.24 1.07 1.83 2.8 1.3 3.49 1 .1-.78.42-1.31.76-1.61-2.67-.3-5.47-1.33-5.47-5.93 0-1.31.47-2.38 1.24-3.22-.14-.3-.54-1.52.1-3.18 0 0 1-.32 3.3 1.23a11.5 11.5 0 0 1 6 0c2.28-1.55 3.29-1.23 3.29-1.23.64 1.66.24 2.88.12 3.18a4.65 4.65 0 0 1 1.23 3.22c0 4.61-2.8 5.63-5.48 5.92.42.36.81 1.1.81 2.22l-.01 3.29c0 .31.2.69.82.57A12 12 0 0 0 12 .3"/></svg></a><a href="Noor-Fatima-Product-Designer-CV.pdf" data-cv aria-label="Resume"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 2h8l6 6v12a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2zm7 1.5V9h5.5L13 3.5zM8 13h8v1.5H8V13zm0 3.5h8V18H8v-1.5z"/></svg></a>
             </div>
           </div>
         </div>
@@ -761,7 +775,7 @@ body.xh-on,body.xh-on *{cursor:none!important}
       <nav class="flist" aria-label="Elsewhere">
         <a href="https://www.linkedin.com/in/noorfatimamin-uiux-product-designer/" target="_blank" rel="noopener">LinkedIn<span class="arr" aria-hidden="true">&#8599;</span></a>
         <a href="https://github.com/Noorfatimax" target="_blank" rel="noopener">GitHub<span class="arr" aria-hidden="true">&#8599;</span></a>
-        <a href="#contact">Resume<span class="arr" aria-hidden="true">&#8599;</span></a>
+        <a href="Noor-Fatima-Product-Designer-CV.pdf" data-cv>Resume<span class="arr" aria-hidden="true">&#8599;</span></a>
       </nav>
       <p class="frelo"><i></i>[based in Lahore, Pakistan // open to relocate]</p>
       </div>
@@ -1145,6 +1159,60 @@ body.xh-on,body.xh-on *{cursor:none!important}
       if(navigator.clipboard){navigator.clipboard.writeText(t).then(done,function(){})}
     });
   })();
+})();
+</script>
+
+<div class="cv" id="cv" role="dialog" aria-modal="true" aria-label="Resume preview" hidden>
+  <div class="cv__panel">
+    <div class="cv__bar">
+      <span class="cv__title">Noor Fatima &middot; Resume</span>
+      <a class="cv__btn" href="Noor-Fatima-Product-Designer-CV.pdf" download="Noor Fatima - Product Designer CV.pdf" aria-label="Download resume" title="Download"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v12M7 11l5 5 5-5M5 20h14"/></svg></a>
+      <button class="cv__btn" type="button" id="cvx" aria-label="Close preview"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+    </div>
+    <div class="cv__body" id="cvb"><p class="cv__msg">Loading resume&hellip;</p></div>
+  </div>
+</div>
+<script>
+(function(){
+  var PDF="Noor-Fatima-Product-Designer-CV.pdf",m=document.getElementById('cv'),b=document.getElementById('cvb'),last=null,pdf=null,loading=null,W=0;
+  function lib(){
+    if(window.pdfjsLib)return Promise.resolve();
+    return new Promise(function(ok,no){var s=document.createElement('script');s.src='https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js';s.onload=ok;s.onerror=no;document.head.appendChild(s)});
+  }
+  function fallback(){b.innerHTML='<p class="cv__msg">Preview unavailable here. <a href="'+PDF+'" target="_blank" rel="noopener">Open the PDF</a> or use the download icon above.</p>'}
+  function draw(){
+    if(!pdf)return;W=b.clientWidth-(parseFloat(getComputedStyle(b).paddingLeft)*2);
+    var dpr=Math.min(window.devicePixelRatio||1,2.5);b.innerHTML='';
+    for(var i=1;i<=pdf.numPages;i++)(function(n){
+      var c=document.createElement('canvas');b.appendChild(c);
+      pdf.getPage(n).then(function(p){
+        var v0=p.getViewport({scale:1}),s=Math.min(W,1000)/v0.width,v=p.getViewport({scale:s*dpr});
+        c.width=v.width;c.height=v.height;c.style.width=(v.width/dpr)+'px';
+        p.render({canvasContext:c.getContext('2d'),viewport:v});
+      });
+    })(i);
+  }
+  function load(){
+    if(loading)return loading;
+    loading=lib().then(function(){
+      pdfjsLib.GlobalWorkerOptions.workerSrc='https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js';
+      return pdfjsLib.getDocument(PDF).promise;
+    }).then(function(d){pdf=d;draw()}).catch(function(){loading=null;fallback()});
+    return loading;
+  }
+  function open(e){
+    if(e)e.preventDefault();
+    last=document.activeElement;m.hidden=false;m.classList.add('open');
+    document.documentElement.style.overflow='hidden';
+    if(pdf)draw();else load();
+    document.getElementById('cvx').focus();
+  }
+  function close(){m.classList.remove('open');m.hidden=true;document.documentElement.style.overflow='';if(last&&last.focus)last.focus()}
+  document.querySelectorAll('[data-cv]').forEach(function(a){a.addEventListener('click',open)});
+  document.getElementById('cvx').addEventListener('click',close);
+  m.addEventListener('click',function(e){if(e.target===m)close()});
+  document.addEventListener('keydown',function(e){if(e.key==='Escape'&&m.classList.contains('open'))close()});
+  var rt;window.addEventListener('resize',function(){if(!m.classList.contains('open')||!pdf)return;clearTimeout(rt);rt=setTimeout(function(){if(Math.abs(b.clientWidth-W)>40)draw()},200)});
 })();
 </script>
 </body>
